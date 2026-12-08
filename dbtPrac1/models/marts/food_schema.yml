@@ -1,0 +1,75 @@
+version: 2
+
+models:
+
+  - name: stg_food_customers
+    description: Cleaned customer data
+
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_food_orders
+    description: Cleaned food order data
+
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_food_customers')
+                field: customer_id
+
+  - name: int_food_customer_orders
+    description: Combined customer and order data
+
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_food_order_analytics
+    description: Final Gold table for food order analytics
+
+    columns:
+
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: revenue
+        tests:
+          - not_null
+
+      - name: order_date
+        tests:
+          - not_null
+
+      - name: order_status
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - Completed
+                  - Cancelled
+
+      - name: is_cancelled
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false

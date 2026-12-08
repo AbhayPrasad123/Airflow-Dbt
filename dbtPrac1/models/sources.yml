@@ -12,3 +12,14 @@ sources:
       - name: products
       - name: returns
     
+  - name: food_bronze
+    database: food_analytics_dbt
+    schema: bronze
+
+    tables:
+
+      - name: food_customers_raw
+        description: Raw customer data loaded using dbt seed
+
+      - name: food_orders_raw
+        description: Raw food order transactions loaded using dbt seed
