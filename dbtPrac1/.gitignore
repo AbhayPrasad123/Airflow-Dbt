@@ -2,3 +2,11 @@ profiles.yml
 target/
 dbt_packages/
 logs/
+models/marts/cdcPyspark.py
+models/marts/cdcSql.py
+models/marts/scd2PysparkLagLead.py
+models/marts/salting.py
+models/marts/scd2PysparkMerge.py
+models/marts/scd2UsingLagLead.sql
+models/marts/scd2UsingMerge.sql
+models/marts/scdType1.sql
